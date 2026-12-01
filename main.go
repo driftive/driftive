@@ -36,7 +36,7 @@ func determineRepositoryDir(ctx context.Context, repositoryUrl, repositoryPath, 
 	if err != nil {
 		panic(err)
 	}
-	log.Info().Msgf("Cloned repo: %s to %s", repositoryUrl, createdDir)
+	log.Info().Msgf("Cloned repo: %s to %s", utils.RemoveGitRepositoryURLCredentials(cfg.RepositoryUrl), createdDir)
 
 	return createdDir, true
 }
