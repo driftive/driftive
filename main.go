@@ -9,6 +9,8 @@ import (
 	"driftive/pkg/git"
 	"driftive/pkg/notification"
 	"driftive/pkg/notification/driftive"
+	"driftive/pkg/utils"
+	"driftive/pkg/utils/ghutils"
 	"driftive/pkg/vcs"
 	"driftive/pkg/vcs/vcstypes"
 	"errors"
