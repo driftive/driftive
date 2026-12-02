@@ -5,7 +5,7 @@ import (
 	"driftive/pkg/notification/github/types"
 	"driftive/pkg/vcs/vcstypes"
 	"fmt"
-	"github.com/google/go-github/v88/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/rs/zerolog/log"
 	"strings"
 )
@@ -106,12 +106,12 @@ func (g *GHOps) CreateOrUpdateIssue(
 					Issue:       nil,
 				}
 			} else {
-				_, _, err := g.ghClient.Issues.Edit(
+				_, _, err := g.ghClient.Issues.Update(
 					ctx,
 					ownerRepo[0],
 					ownerRepo[1],
 					issue.Number,
-					&github.IssueRequest{
+					github.UpdateIssueRequest{
 						Body: &driftiveIssue.Body,
 					})
 
@@ -152,15 +152,10 @@ func (g *GHOps) CreateOrUpdateIssue(
 		}
 	}
 
-	ghLabels := driftiveIssue.Labels
-	if len(ghLabels) == 0 {
-		ghLabels = make([]string, 0)
-	}
-
-	issue := &github.IssueRequest{
-		Title:  &driftiveIssue.Title,
+	issue := github.CreateIssueRequest{
+		Title:  driftiveIssue.Title,
 		Body:   &driftiveIssue.Body,
-		Labels: &ghLabels,
+		Labels: driftiveIssue.Labels,
 	}
 
 	log.Info().Msgf("Creating issue [%s] for project %s (repo: %s/%s)",
@@ -191,8 +186,8 @@ func (g *GHOps) CreateIssueComment(
 ) error {
 	owner := g.config.GithubContext.RepositoryOwner
 	repo := g.config.GithubContext.GetRepositoryName()
-	_, resp, err := g.ghClient.Issues.CreateComment(ctx, owner, repo, issueNumber, &github.IssueComment{
-		Body: github.Ptr("Issue has been resolved."),
+	_, resp, err := g.ghClient.Issues.CreateComment(ctx, owner, repo, issueNumber, github.IssueCommentRequest{
+		Body: "Issue has been resolved.",
 	})
 	if err != nil {
 		log.Error().Msgf("Failed to comment on issue. %v", err)
@@ -206,13 +201,13 @@ func (g *GHOps) CreateIssueComment(
 func (g *GHOps) CloseIssue(ctx context.Context, issueNumber int) error {
 	owner := g.config.GithubContext.RepositoryOwner
 	repo := g.config.GithubContext.GetRepositoryName()
-	_, issueEditResp, err := g.ghClient.Issues.Edit(
+	_, issueEditResp, err := g.ghClient.Issues.Update(
 		ctx,
 		owner,
 		repo,
 		issueNumber,
-		&github.IssueRequest{
-			State: github.Ptr("closed"),
+		github.UpdateIssueRequest{
+			State: new("closed"),
 		})
 	if err != nil {
 		log.Error().Msgf("Failed to close issue. %v", err)

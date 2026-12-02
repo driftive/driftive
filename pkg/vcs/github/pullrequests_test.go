@@ -10,7 +10,7 @@ import (
 	"reflect"
 	"testing"
 
-	githubapi "github.com/google/go-github/v88/github"
+	githubapi "github.com/google/go-github/v93/github"
 )
 
 func TestGetChangedFilesFollowsPagination(t *testing.T) {
