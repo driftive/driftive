@@ -3,7 +3,6 @@ module driftive
 go 1.26.0
 
 require (
-	github.com/google/go-github/v88 v88.0.0
 	github.com/google/go-github/v93 v93.0.0
 	github.com/google/uuid v1.6.0
 	github.com/moby/patternmatcher v0.6.1

@@ -11,7 +11,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-	"github.com/google/go-github/v88/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/rs/zerolog/log"
 	"sort"
 	"strings"
@@ -299,11 +299,11 @@ func (g *GithubSummaryHandler) UpdateSummary(ctx context.Context, driftResult dr
 	}
 
 	if summaryIssue != nil {
-		_, _, err = g.ghClient.Issues.Edit(ctx,
+		_, _, err = g.ghClient.Issues.Update(ctx,
 			ownerRepo[0],
 			ownerRepo[1],
 			*summaryIssue.Number,
-			&github.IssueRequest{
+			github.UpdateIssueRequest{
 				Body: issueBody,
 			})
 		if err != nil {
@@ -313,8 +313,8 @@ func (g *GithubSummaryHandler) UpdateSummary(ctx context.Context, driftResult dr
 		_, _, err = g.ghClient.Issues.Create(ctx,
 			ownerRepo[0],
 			ownerRepo[1],
-			&github.IssueRequest{
-				Title: &g.repoConfig.GitHub.Summary.IssueTitle,
+			github.CreateIssueRequest{
+				Title: g.repoConfig.GitHub.Summary.IssueTitle,
 				Body:  issueBody,
 			})
 		if err != nil {
