@@ -10,7 +10,6 @@ import (
 	"driftive/pkg/notification"
 	"driftive/pkg/notification/driftive"
 	"driftive/pkg/utils"
-	"driftive/pkg/utils/ghutils"
 	"driftive/pkg/vcs"
 	"driftive/pkg/vcs/vcstypes"
 	"errors"
@@ -38,7 +37,7 @@ func determineRepositoryDir(ctx context.Context, repositoryUrl, repositoryPath, 
 	if err != nil {
 		panic(err)
 	}
-	log.Info().Msgf("Cloned repo: %s to %s", utils.RemoveGitRepositoryURLCredentials(cfg.RepositoryUrl), createdDir)
+	log.Info().Msgf("Cloned repo: %s to %s", utils.RemoveGitRepositoryURLCredentials(repositoryUrl), createdDir)
 
 	return createdDir, true
 }
